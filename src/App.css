@@ -1,0 +1,214 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* BACKGROUND */
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgb(11, 1, 50)
+}
+
+/* ================= CARD ================= */
+.card {
+  width: 400px;
+  padding: 22px;
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: center;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* TITLE */
+.card h3 {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #000000;
+  margin-bottom: 15px;
+}
+
+/* IMAGE */
+.card img {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 10px auto;
+
+  border: 2px solid #eee;
+}
+
+/* NAME */
+.card h2 {
+  font-size: 18px;
+  margin-top: 8px;
+  margin-bottom: 2px;
+  color: #111;
+}
+
+/* ROLE */
+.card p {
+  font-size: 13px;
+  color: #000000;
+  margin-bottom: 8px;
+  font-family:Verdana, Geneva, Tahoma, sans-serif
+}
+
+/* LINK */
+.card a {
+  display: inline-block;
+  margin: 8px 0;
+  font-size: 13px;
+  color: #6366f1;
+  text-decoration: none;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+/* DIVIDER */
+.card::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #eee;
+  margin: 15px 0 10px;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 5px;
+  width: 200px;
+  padding: 10px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #4f46e5;
+  color: white;
+  font-size: 14px;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn:hover {
+  background: #4338ca;
+}
+
+/* ================= MODAL ================= */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* MODAL BOX */
+.modal-content {
+  width: 500px;
+  background: #fff;
+  padding: 35px;
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  animation: fadeIn 0.3s ease;
+}
+
+/* MODAL TITLE */
+.modal-content h3 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+/* INPUT */
+.modal-content input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #afb4b4;
+  outline: none;
+  transition: 0.2s;
+}
+
+.modal-content input:focus {
+  border-color: #000000;
+}
+
+/* ERROR */
+.modal-content span {
+  font-size: 12px;
+  color: red;
+}
+
+/* ACTION BUTTONS */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.actions button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+/* SUBMIT */
+.actions button:first-child {
+  background: #4f46e5;
+  color: white;
+}
+
+/* CANCEL */
+.actions button:last-child {
+  background: #e5e7eb;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .card {
+    width: 90%;
+  }
+
+  .modal-content {
+    width: 90%;
+  }
+}
