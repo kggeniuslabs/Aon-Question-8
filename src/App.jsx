@@ -9,8 +9,8 @@ export default function App() {
     name: "Nathan",
     role: "Software Engineer",
     email: "nathan@email.com",
-    phone: "+1 234-567-8900",
-    location: "New York, USA",
+    phone: "+91 734-567-8900",
+    location: "New Delhi, India",
     skills: "React, JavaScript, Node.js",
   });
 
@@ -23,39 +23,22 @@ export default function App() {
     skills: "",
   });
 
-  // const [data, setData] = useState(null);
   const [errors, setErrors] = useState({});
 
+  // Write Your JavaScript Code Here
+
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    
   }
 
   // Email validation
   const isValidEmail = (email) => {
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return regex.test(email);
+    
   };
 
   
   const handleSubmit = (e) => {
-    e.preventDefault();
-
-    let newErrors = {};
-
-    if (!form.name) newErrors.name = "Name required";
-    if (!form.role) newErrors.role = "Role required";
-    if (!form.email) newErrors.email = "Email required";
-    if (!isValidEmail(form.email)) newErrors.email = "Invalid email format";
-    if (!form.phone) newErrors.phone = "Phone required";
-    if (!form.location) newErrors.location = "Location required";
-    if (!form.skills) newErrors.skills = "Skills required";
-
-    setErrors(newErrors);
-
-    if (Object.keys(newErrors).length === 0) {
-      setData(form);
-      setShowModal(false);
-    }
+    
   };
 
   return (
@@ -65,12 +48,12 @@ export default function App() {
       <img src={defaultImage} alt="profile" style={{marginTop: "20px", marginBottom: "15px"}}/>
       <p style={{fontSize:"18px" , fontWeight:"bold" }}>{data.name}</p>
       <p style={{fontSize:"15px", marginTop:"5px", color:"#666"}}>{data.role}</p>
-      <p style={{fontSize:"14px", marginTop:"10px"}}>📧 {data.email}</p>
-      <p style={{fontSize:"14px", marginTop:"5px"}}>📱 {data.phone}</p>
-      <p style={{fontSize:"14px", marginTop:"5px"}}>📍 {data.location}</p>
-      <p style={{fontSize:"14px", marginTop:"5px"}}>🎯 {data.skills}</p>
+      <p style={{fontSize:"14px", marginTop:"10px"}}>Email: {data.email}</p>
+      <p style={{fontSize:"14px", marginTop:"5px"}}>Phone: {data.phone}</p>
+      <p style={{fontSize:"14px", marginTop:"5px"}}> Location: {data.location}</p>
+      <p style={{fontSize:"14px", marginTop:"5px"}}>Skills: {data.skills}</p>
 
-      <button className="btn" onClick={() => setShowModal(true)}>
+      <button className="btn" >
         Add Applicant
       </button>
 
@@ -139,7 +122,7 @@ export default function App() {
 
             <div className="actions">
               <button type="submit">Submit</button>
-              <button type="button" onClick={() => setShowModal(false)}>
+              <button type="button">
                 Cancel
               </button>
              
